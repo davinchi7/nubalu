@@ -40,6 +40,7 @@ export const actions: Actions = {
 		const { data, error: e } = await locals.supabase.rpc('reservar', { p_evento: eventoId, p_plazas: plazas });
 		if (e) return fail(400, { mensaje: e.message });
 		return {
+			reservado: true,
 			mensaje:
 				data.estado === 'confirmada'
 					? '¡Reserva confirmada! Te esperamos.'

@@ -21,6 +21,10 @@
 	{@render children()}
 </main>
 
+{#if !page.url.pathname.startsWith('/sugerencias')}
+	<a class="sugerir" href="/sugerencias?desde={encodeURIComponent(page.url.pathname)}">¿Qué mejorarías?</a>
+{/if}
+
 <nav class="pestanas" aria-label="Secciones">
 	<a href="/" aria-current={activo('/') ? 'page' : undefined}>Planes</a>
 	<a href="/espacios" aria-current={activo('/espacios') ? 'page' : undefined}>Espacios</a>
@@ -55,7 +59,27 @@
 		color: var(--noche);
 	}
 	main {
-		padding-block: 1.25rem calc(88px + env(safe-area-inset-bottom));
+		padding-block: 1.25rem calc(128px + env(safe-area-inset-bottom));
+	}
+	/* Siempre a mano, sin tapar contenido: pequeño y sobre la barra inferior. */
+	.sugerir {
+		position: fixed;
+		right: 12px;
+		bottom: calc(68px + env(safe-area-inset-bottom));
+		z-index: 3;
+		padding: 0.45rem 0.9rem;
+		border-radius: 999px;
+		background: var(--noche);
+		color: var(--nube);
+		font: 600 0.85rem var(--f-body);
+		text-decoration: none;
+		box-shadow: var(--sombra);
+	}
+	@media (prefers-color-scheme: dark) {
+		.sugerir {
+			background: var(--nube);
+			color: var(--noche);
+		}
 	}
 	.pestanas {
 		position: fixed;

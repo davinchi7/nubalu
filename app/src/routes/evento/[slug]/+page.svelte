@@ -38,9 +38,19 @@
 	</dl>
 
 	{#if page.url.searchParams.has('publicado') && !form}
-		<p class="aviso" role="status">¡Publicado! Ya lo puede ver todo el mundo. Compártelo para que llegue a más gente.</p>
+		<p class="aviso" role="status">
+			¡Publicado! Ya lo puede ver todo el mundo. Compártelo para que llegue a más gente.
+			<a href="/sugerencias?momento=tras-publicar&desde={encodeURIComponent(page.url.pathname)}">¿Qué te ha faltado al publicar?</a>
+		</p>
 	{/if}
-	{#if form?.mensaje}<p class="aviso" role="status">{form.mensaje}</p>{/if}
+	{#if form?.mensaje}
+		<p class="aviso" role="status">
+			{form.mensaje}
+			{#if form.reservado}
+				<a href="/sugerencias?momento=tras-reservar&desde={encodeURIComponent(page.url.pathname)}">¿Qué te ayudaría a ir a más planes así?</a>
+			{/if}
+		</p>
+	{/if}
 
 	{#if evento.requiere_reserva}
 		{#if data.miReserva}

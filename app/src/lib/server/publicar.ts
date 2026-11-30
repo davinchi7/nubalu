@@ -134,7 +134,7 @@ export async function buscarDuplicados(
 }
 
 /** Busca un slug libre en una tabla: base, base-2, base-3… */
-export async function slugLibre(sb: SupabaseClient, tabla: 'eventos' | 'espacios', base: string) {
+export async function slugLibre(sb: SupabaseClient, tabla: 'eventos' | 'espacios' | 'artistas', base: string) {
 	const { data } = await sb.from(tabla).select('slug').like('slug', `${base}%`);
 	const usados = new Set((data ?? []).map((f: { slug: string }) => f.slug));
 	if (!usados.has(base)) return base;

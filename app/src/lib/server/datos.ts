@@ -49,7 +49,7 @@ export async function artistaPorSlug(sb: SupabaseClient | null, slug: string) {
 	}
 	const { data: artista, error } = await sb
 		.from('artistas')
-		.select('id, slug, nombre_artistico, bio, disciplinas, roles, ciudad, foto_url, puntos')
+		.select('id, slug, nombre_artistico, bio, disciplinas, roles, ciudad, foto_url, puntos, enlaces, es_menor, gestionado_por')
 		.eq('slug', slug)
 		.maybeSingle();
 	if (error) throw error;
