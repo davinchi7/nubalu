@@ -1,0 +1,507 @@
+<title>Libro de estilo Nubalu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una sola columna editorial; la marca habla por bandas de "cielo" (noche / nube) que alternan como el tiempo. */
+:root{
+  --noche:#1F2357; --nube:#EEF1FB; --luz:#FFC23D; --chispa:#FF5A5F; --brisa:#23B5A0;
+  --bg:#F6F7FC; --surface:#FFFFFF; --fg:#1F2357; --muted:#5A5F86; --line:#DCDFF0;
+  --band:#1F2357; --band-fg:#EEF1FB; --logo:#1F2357;
+  --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12152F; --surface:#1A1E44; --fg:#EEF1FB; --muted:#A6ABD3; --line:#2D3266;
+  --band:#0B0D22; --band-fg:#EEF1FB; --logo:#EEF1FB; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12152F; --surface:#1A1E44; --fg:#EEF1FB; --muted:#A6ABD3; --line:#2D3266;
+  --band:#0B0D22; --band-fg:#EEF1FB; --logo:#EEF1FB; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0}
+.lede{font-size:1.2rem;max-width:62ch;color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+.grid{display:grid;gap:20px}
+.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.cap{font-size:.92rem;color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.85rem}
+
+/* Hero */
+.hero{background:var(--band);color:var(--band-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:72px;overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:28px;position:relative}
+.hero .eyebrow{color:#A6ABD3}
+.hero-logo{width:min(560px,100%);color:var(--nube)}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em}
+.hero h1 span{color:var(--luz)}
+.hero p{max-width:56ch;font-size:1.15rem;color:#C9CDEB}
+.rain{position:absolute;inset:0;pointer-events:none}
+.rain i{position:absolute;top:-20px;width:10px;height:10px;border-radius:50%;opacity:.9;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(520px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rain i{animation:none;top:auto}}
+
+/* Historia */
+.story{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.story .big{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.story .big em{font-style:normal;color:var(--chispa)}
+.syll{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.syll div{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;gap:2px;min-width:0}
+.syll b{font-family:var(--f-display);font-size:1.6rem}
+.manifesto{background:var(--surface);border-left:6px solid var(--luz);border-radius:0 18px 18px 0;padding:28px;display:grid;gap:14px;margin-top:36px}
+.manifesto p{font-size:1.12rem;max-width:64ch}
+
+/* Logo */
+.stage{border-radius:14px;display:grid;place-items:center;padding:36px 24px;min-height:200px}
+.stage svg{width:100%;max-width:440px;height:auto}
+.st-light{background:#F6F7FC;color:#1F2357}
+.st-dark{background:#1F2357;color:#EEF1FB}
+.st-luz{background:var(--luz);color:#1F2357}
+.st-chispa{background:var(--chispa);color:#FFFFFF}
+.icons{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.icons svg{display:block}
+.construct svg{width:100%;height:auto;max-width:620px}
+.donts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.dont .stage{min-height:130px;padding:24px;position:relative}
+.dont .stage::after{content:"";position:absolute;inset:10px;border:2px solid var(--chispa);border-radius:10px;opacity:.55}
+.dont p{font-size:.92rem}
+.dont b{color:var(--chispa)}
+
+/* Color */
+.swatches{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:grid}
+.sw .chip{height:130px;padding:14px;display:flex;align-items:flex-end;font-family:var(--f-display);font-weight:800;font-size:1.5rem}
+.sw .meta{padding:14px;display:grid;gap:4px;font-size:.9rem}
+.sw .meta .mono{color:var(--muted)}
+.ratio{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:24px;border:1px solid var(--line)}
+.ratio div{display:grid;place-items:center;font-family:var(--f-mono);font-size:.75rem}
+
+/* Tipografía */
+.type-row{display:grid;gap:18px;grid-template-columns:minmax(0,220px) minmax(0,1fr);padding-block:26px;border-bottom:1px solid var(--line);align-items:baseline}
+@media (max-width:640px){.type-row{grid-template-columns:1fr}}
+.specimen-d{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1}
+.specimen-b{font-size:1.15rem;max-width:58ch}
+.specimen-m{font-family:var(--f-mono);font-size:1.05rem}
+.scale{display:grid;gap:10px;margin-top:28px}
+.scale div{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.scale .mono{width:120px;color:var(--muted);flex:none}
+
+/* Voz */
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.yes{background:color-mix(in srgb,var(--brisa) 18%,transparent);color:var(--fg)}
+.no{background:color-mix(in srgb,var(--chispa) 18%,transparent);color:var(--fg)}
+.say{display:grid;gap:10px}
+.say p{font-size:1rem;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.forecast{background:var(--band);color:var(--band-fg);border-radius:22px;padding:28px;display:grid;gap:18px;margin-top:28px}
+.forecast .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.forecast .row div{border:1px solid #3A3F78;border-radius:14px;padding:14px;display:grid;gap:4px}
+.forecast b{font-family:var(--f-display);font-size:1.15rem}
+.forecast .mono{color:#A6ABD3}
+
+/* Eslogan */
+.slogan-main{font-family:var(--f-display);font-weight:800;font-size:clamp(3rem,10vw,7rem);letter-spacing:-.04em;line-height:.95}
+.slogan-main span{color:var(--chispa)}
+.alts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:32px}
+.alts div{border:1.5px dashed var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
+.alts b{font-family:var(--f-display);font-size:1.25rem}
+
+/* Aplicaciones */
+.apps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
+.mock{display:grid;gap:10px;justify-items:center;min-width:0}
+.mock .cap{text-align:center}
+.phone{width:100%;max-width:270px;max-width:100%;border-radius:38px;background:#0B0D22;padding:10px;box-shadow:0 30px 60px -30px rgba(31,35,87,.55)}
+.screen{border-radius:30px;background:#F6F7FC;color:#1F2357;overflow:hidden;font-size:13px;line-height:1.4}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding:18px 16px 10px}
+.appbar svg{height:22px;width:auto;color:#1F2357}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--luz)}
+.parte{margin:4px 14px 12px;background:#1F2357;color:#EEF1FB;border-radius:16px;padding:12px 14px;display:grid;gap:2px}
+.parte .mono{font-size:10px;color:#A6ABD3;letter-spacing:.08em}
+.parte b{font-family:var(--f-display);font-size:16px}
+.evcard{margin:0 14px 12px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #DCDFF0}
+.evimg{height:120px;background:
+  radial-gradient(circle at 30% 70%,rgba(255,194,61,.9) 0 18%,transparent 19%),
+  radial-gradient(circle at 70% 40%,rgba(255,255,255,.18) 0 26%,transparent 27%),
+  linear-gradient(160deg,#2B3170,#1F2357);position:relative}
+.evimg .tag{position:absolute;left:10px;top:10px;background:var(--luz);color:#1F2357;font-weight:700;font-size:10px;padding:3px 9px;border-radius:99px}
+.evbody{padding:12px;display:grid;gap:6px}
+.evbody b{font-family:var(--f-display);font-size:15px;line-height:1.15}
+.evbody .mono{font-size:10.5px;color:#5A5F86}
+.why{font-size:12px;color:#3A3F78;border-left:3px solid var(--luz);padding-left:8px}
+.evfoot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.btn{background:var(--chispa);color:#fff;font-weight:700;border-radius:99px;padding:8px 14px;font-size:12px}
+.free{font-family:var(--f-mono);font-size:11px;color:#1F2357}
+.tabbar{display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid #DCDFF0;background:#fff;font-size:10px;color:#5A5F86}
+.tabbar span:first-child{color:#1F2357;font-weight:700}
+
+.post{width:100%;max-width:270px;aspect-ratio:1/1;background:#1F2357;color:#EEF1FB;border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.post .top{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;color:#A6ABD3}
+.post h4{font-family:var(--f-display);font-weight:800;font-size:1.9rem;line-height:.98;letter-spacing:-.03em;margin:0}
+.post h4 span{color:var(--luz)}
+.post .bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;gap:8px}
+.post .bottom svg{height:16px;width:auto;color:#EEF1FB;flex:none}
+
+.story-m{width:220px;max-width:100%;aspect-ratio:9/16;background:var(--chispa);color:#fff;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.story-m .mono{font-size:10px;letter-spacing:.08em;opacity:.85}
+.story-m h4{font-family:var(--f-display);font-weight:800;font-size:1.55rem;overflow-wrap:anywhere;hyphens:auto;line-height:.98;letter-spacing:-.03em;margin:0}
+.story-m .sticker{background:#fff;color:#1F2357;border-radius:14px;padding:10px 12px;font-size:12px;display:grid;gap:2px}
+.story-m .sticker b{font-family:var(--f-display);font-size:14px}
+.story-m svg{height:16px;width:auto;color:#fff}
+
+.poster{width:100%;max-width:250px;aspect-ratio:1/1.414;background:#EEF1FB;color:#1F2357;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -24px rgba(31,35,87,.45);overflow:hidden}
+.poster .band{display:flex;justify-content:space-between;align-items:center}
+.poster .band svg{height:18px;width:auto;color:#1F2357}
+.poster .disc{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;background:var(--brisa);color:#fff;padding:3px 8px;border-radius:99px}
+.poster h4{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:.95;letter-spacing:-.03em;margin:0}
+.poster .info{font-size:11.5px;display:grid;gap:2px}
+.poster .info b{font-family:var(--f-display);font-size:13px}
+.poster .foot{margin-top:auto;display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
+.qr{width:72px;height:72px;flex:none;background:
+  conic-gradient(#1F2357 25%,transparent 0 50%,#1F2357 0 75%,transparent 0) 0 0/12px 12px,#fff;border:6px solid #fff;outline:2px solid #1F2357}
+.poster .foot p{font-size:10.5px;line-height:1.35}
+.drops{display:flex;gap:6px}
+.drops i{width:10px;height:10px;border-radius:50%}
+
+.files{display:grid;gap:10px}
+.file{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex-wrap:wrap}
+.file .mono{overflow-wrap:anywhere;min-width:0}
+.file button{font:600 .85rem var(--f-body);background:var(--fg);color:var(--bg);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.file button:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+footer{padding-block:48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+
+<!-- Símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wm" viewBox="-1 2 456 106">
+      <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7,100 V70 A30,30 0 0 1 67,70 V100 M95,40 V70 A30,30 0 0 0 155,70 V40 M183,10 V100 M331,40 V100 M359,10 V100 M387,40 V70 A30,30 0 0 0 447,70 V40"/>
+        <circle cx="213" cy="70" r="30"/><circle cx="301" cy="70" r="30"/>
+      </g>
+    </symbol>
+    <symbol id="cloud" viewBox="8 10 88 90">
+      <g fill="currentColor"><circle cx="30" cy="54" r="14"/><circle cx="51" cy="42" r="22"/><circle cx="73" cy="51" r="17"/><rect x="30" y="46" width="43" height="22"/></g>
+      <circle cx="31" cy="81" r="5" style="fill:var(--d1,#FFC23D)"/><circle cx="50" cy="91" r="5" style="fill:var(--d2,#FF5A5F)"/><circle cx="70" cy="84" r="5" style="fill:var(--d3,#23B5A0)"/>
+    </symbol>
+    <symbol id="lockup" viewBox="10 8 594 120">
+      <svg x="0" y="-4" width="130" height="130" viewBox="0 0 104 104"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg>
+      <use href="#wm" x="139" y="8" width="456" height="106"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="rain" id="rain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Libro de estilo · versión 1 · noviembre 2026</p>
+    <svg class="hero-logo" viewBox="10 8 594 120" role="img" aria-label="Nubalu"><use href="#lockup"/></svg>
+    <h1>Llueven <span>planes.</span></h1>
+    <p>Nubalu es la nube de la que caen planes: conciertos, teatro y danza gratis o casi gratis, cerca de ti, contados con las ganas que merecen. Este libro reúne cómo nos llamamos, cómo hablamos y cómo nos vemos.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="historia">
+  <div class="sec-head">
+    <p class="eyebrow">01 · Historia de marca</p>
+    <h2>Una nube que no amenaza tormenta. Amenaza planes.</h2>
+  </div>
+  <div class="story">
+    <div class="grid" style="gap:18px">
+      <p class="big">Cada día, en cualquier ciudad, caen planes buenísimos que nadie ve: un cuarteto en un centro cívico, una obra en una sala pequeña, un ensayo abierto de danza. <em>Nubalu es la nube que los junta y los deja caer cerca de ti.</em></p>
+      <p>El nombre no significa nada, y eso nos deja darle sentido. Suena a nube, a algo ligero que está en el aire y que se mueve. Y termina en <b>lu</b>, que suena a luz y a alegría: lo que se enciende cuando apagan la sala y empieza la función.</p>
+    </div>
+    <div class="grid" style="gap:18px">
+      <div class="syll" aria-label="Las sílabas del nombre">
+        <div><b>nu</b><span class="cap">nube, ligereza, lo que está en el aire</span></div>
+        <div><b>ba</b><span class="cap">el ritmo, el golpe de bombo, el baile</span></div>
+        <div><b>lu</b><span class="cap">luz, alegría, el foco que se enciende</span></div>
+      </div>
+      <p>La metáfora del tiempo nos da un idioma propio. No publicamos una agenda: damos <b>la previsión</b>. Hoy hay chubascos de jazz en el barrio, el sábado se espera un frente de teatro y por la tarde aparecen claros con plazas libres. Es una forma alegre y fácil de recordar de decir algo serio: estos planes existen, son buenos y te están esperando.</p>
+      <p>Las tres gotas que caen de la nube son las tres artes con las que empezamos: <b style="color:#C58A00">música</b>, <b style="color:var(--chispa)">teatro</b> y <b style="color:var(--brisa)">danza</b>. Cada una tiene su color y lo lleva allí donde aparece.</p>
+    </div>
+  </div>
+  <div class="manifesto">
+    <p class="eyebrow">Manifiesto</p>
+    <p><b>Gratis no quiere decir menor.</b> Detrás de cada plan pequeño hay meses de ensayo, gente que se lo ha currado y una butaca vacía que debería tener a alguien sentado.</p>
+    <p>Nubalu existe para llenar esas butacas. Contamos por qué no deberías perderte cada función, ponemos nombre y cara a quien la hace, y te damos razones para ir y para no ir solo. Somos una red sin ánimo de lucro de público, artistas y espacios que creen que la cultura cercana vale la pena.</p>
+    <p><b>Mira al cielo. Hoy llueven planes.</b></p>
+  </div>
+</section>
+
+<section class="wrap" id="logo">
+  <div class="sec-head">
+    <p class="eyebrow">02 · Logotipo</p>
+    <h2>Una nube, tres gotas y un trazo redondo.</h2>
+    <p class="lede">El logotipo está dibujado con un solo grosor de línea y terminaciones redondas, como si se escribiera de un trazo. La <b>n</b> y la <b>u</b> son el mismo arco, uno hacia arriba y otro hacia abajo: la forma de una nube y la forma de una gota.</p>
+  </div>
+
+  <div class="grid c2">
+    <div class="card"><div class="stage st-light"><svg viewBox="10 8 594 120" role="img" aria-label="Logo principal"><use href="#lockup"/></svg></div><h3>Principal</h3><p class="cap">Azul noche sobre fondos claros. Es la versión preferente.</p></div>
+    <div class="card"><div class="stage st-dark"><svg viewBox="10 8 594 120" role="img" aria-label="Logo en negativo"><use href="#lockup"/></svg></div><h3>Negativo</h3><p class="cap">Color nube sobre azul noche o fotos oscuras. Las gotas mantienen sus colores.</p></div>
+    <div class="card"><div class="stage st-light" style="--d1:#1F2357;--d2:#1F2357;--d3:#1F2357"><svg viewBox="10 8 594 120" role="img" aria-label="Logo monocromo"><use href="#lockup"/></svg></div><h3>Monocromo</h3><p class="cap">Una sola tinta para sellos, grabados, fotocopias y patrocinios. También existe en blanco.</p></div>
+    <div class="card"><div class="stage st-luz" style="--d1:#1F2357;--d2:#1F2357;--d3:#1F2357"><svg viewBox="10 8 594 120" role="img" aria-label="Logo monocromo sobre amarillo"><use href="#lockup"/></svg></div><h3>Sobre color de disciplina</h3><p class="cap">Sobre amarillo, coral o turquesa se usa la versión monocroma en azul noche (o en blanco sobre coral).</p></div>
+  </div>
+
+  <div class="grid c2" style="margin-top:20px">
+    <div class="card">
+      <h3>Icono de app y avatar</h3>
+      <div class="icons" aria-label="Icono a varios tamaños">
+        <svg width="120" height="120" viewBox="0 0 512 512" role="img" aria-label="Icono 120 px"><rect width="512" height="512" rx="112" fill="#1F2357"/><svg x="40" y="44" width="432" height="432" viewBox="8 10 88 90" style="color:#EEF1FB"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg></svg>
+        <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="Icono 72 px"><rect width="512" height="512" rx="112" fill="#1F2357"/><svg x="40" y="44" width="432" height="432" viewBox="8 10 88 90" style="color:#EEF1FB"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg></svg>
+        <svg width="44" height="44" viewBox="0 0 512 512" role="img" aria-label="Icono 44 px"><rect width="512" height="512" rx="112" fill="#1F2357"/><svg x="40" y="44" width="432" height="432" viewBox="8 10 88 90" style="color:#EEF1FB"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg></svg>
+        <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="Avatar redondo"><circle cx="256" cy="256" r="256" fill="#1F2357"/><svg x="56" y="60" width="400" height="400" viewBox="8 10 88 90" style="color:#EEF1FB"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg></svg>
+      </div>
+      <p class="cap">El símbolo solo (la nube con sus gotas) se usa cuando el nombre ya se lee al lado: icono de la app, foto de perfil en redes, favicon y marcas de agua.</p>
+    </div>
+    <div class="card construct">
+      <h3>Construcción</h3>
+      <svg viewBox="-10 -6 530 124" role="img" aria-label="Retícula de construcción del logotipo">
+        <g stroke="var(--line)" stroke-width="1.5"><line x1="-10" y1="10" x2="455" y2="10"/><line x1="-10" y1="40" x2="455" y2="40"/><line x1="-10" y1="100" x2="455" y2="100"/></g>
+        <g fill="none" stroke="var(--chispa)" stroke-width="1.2" stroke-dasharray="4 4"><circle cx="37" cy="70" r="30"/><circle cx="125" cy="70" r="30"/><circle cx="213" cy="70" r="30"/><circle cx="301" cy="70" r="30"/><circle cx="417" cy="70" r="30"/></g>
+        <use href="#wm" x="-1" y="2" width="456" height="106" style="color:var(--fg);opacity:.9"/>
+        <g font-family="DM Mono, monospace" font-size="11" fill="var(--muted)"><text x="460" y="13">ascendente</text><text x="460" y="43">altura x</text><text x="460" y="103">línea base</text></g>
+      </svg>
+      <p class="cap">Todas las letras salen del mismo círculo (radio = media altura x) y de un trazo de 14 unidades, casi un cuarto de la altura x. El espacio entre letras es el doble del grosor del trazo.</p>
+    </div>
+  </div>
+
+  <div class="grid c2" style="margin-top:20px">
+    <div class="card">
+      <h3>Área de respeto</h3>
+      <svg viewBox="-60 -60 714 240" role="img" aria-label="Área de respeto alrededor del logo" style="width:100%;height:auto">
+        <rect x="-50" y="-50" width="694" height="220" fill="none" stroke="var(--chispa)" stroke-dasharray="6 6" stroke-width="2"/>
+        <rect x="10" y="8" width="594" height="120" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <use href="#lockup" x="10" y="8" width="594" height="120" style="color:var(--logo)"/>
+        <g fill="var(--chispa)" opacity=".18"><rect x="-50" y="-50" width="60" height="220"/><rect x="604" y="-50" width="40" height="220"/></g>
+        <text x="-42" y="-30" font-family="DM Mono, monospace" font-size="16" fill="var(--chispa)">N</text>
+      </svg>
+      <p class="cap">Deja alrededor del logo un margen libre igual a la altura de la nube (<b>N</b>). Ningún texto, borde ni imagen entra en esa zona.</p>
+    </div>
+    <div class="card">
+      <h3>Tamaños mínimos</h3>
+      <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;color:var(--logo)">
+        <div style="display:grid;gap:6px"><svg width="120" height="24" viewBox="10 8 594 120"><use href="#lockup"/></svg><span class="mono">120 px · 30 mm</span></div>
+        <div style="display:grid;gap:6px"><svg width="72" height="17" viewBox="-1 2 456 106"><use href="#wm"/></svg><span class="mono">solo nombre · 72 px</span></div>
+        <div style="display:grid;gap:6px"><svg width="20" height="20" viewBox="8 10 88 90"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg><span class="mono">símbolo · 20 px</span></div>
+      </div>
+      <p class="cap">Por debajo de estos tamaños las gotas se pierden. En favicons de 16 px usa el icono de app completo, que tiene fondo.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:40px 0 16px">Usos incorrectos</h3>
+  <div class="donts">
+    <div class="dont card"><div class="stage st-light"><svg viewBox="10 8 594 120" style="transform:scaleX(1.45) scaleY(.75)"><use href="#lockup"/></svg></div><p><b>No</b> lo estires ni lo aplastes.</p></div>
+    <div class="dont card"><div class="stage st-light" style="color:#8E44AD;--d1:#2ECC71;--d2:#3498DB;--d3:#E67E22"><svg viewBox="10 8 594 120"><use href="#lockup"/></svg></div><p><b>No</b> cambies los colores ni el orden de las gotas.</p></div>
+    <div class="dont card"><div class="stage st-light"><svg viewBox="10 8 594 120" style="filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45))"><use href="#lockup"/></svg></div><p><b>No</b> le añadas sombras, brillos ni contornos.</p></div>
+    <div class="dont card"><div class="stage" style="background:linear-gradient(120deg,#FFC23D,#23B5A0 45%,#FF5A5F);color:#EEF1FB"><svg viewBox="10 8 594 120"><use href="#lockup"/></svg></div><p><b>No</b> lo pongas sobre fondos que le quiten contraste.</p></div>
+    <div class="dont card"><div class="stage st-light"><svg viewBox="-1 2 456 106" style="max-width:300px"><use href="#wm"/></svg><span style="font:700 1.4rem Georgia,serif">cultura</span></div><p><b>No</b> le pegues palabras ni lo rehagas con otra letra.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="color">
+  <div class="sec-head">
+    <p class="eyebrow">03 · Color</p>
+    <h2>El cielo de noche y lo que cae de él.</h2>
+    <p class="lede">Dos colores de cielo forman la base y tres colores de gota marcan las disciplinas. El azul noche es el de la hora en que suelen empezar las funciones.</p>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#1F2357;color:#EEF1FB">Noche</div><div class="meta"><b>Base, textos, logo</b><span class="mono">#1F2357 · RGB 31 35 87</span><span class="mono">Pantone 2757 C aprox.</span></div></div>
+    <div class="sw"><div class="chip" style="background:#EEF1FB;color:#1F2357">Nube</div><div class="meta"><b>Fondos y aire</b><span class="mono">#EEF1FB · RGB 238 241 251</span><span class="mono">Fondo de app #F6F7FC</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFC23D;color:#1F2357">Luz</div><div class="meta"><b>Música · destacados</b><span class="mono">#FFC23D · RGB 255 194 61</span><span class="mono">Texto encima: Noche</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FF5A5F;color:#FFFFFF">Chispa</div><div class="meta"><b>Teatro · botón de acción</b><span class="mono">#FF5A5F · RGB 255 90 95</span><span class="mono">Texto encima: blanco, negrita</span></div></div>
+    <div class="sw"><div class="chip" style="background:#23B5A0;color:#FFFFFF">Brisa</div><div class="meta"><b>Danza · confirmaciones</b><span class="mono">#23B5A0 · RGB 35 181 160</span><span class="mono">Texto encima: Noche o blanco grande</span></div></div>
+  </div>
+  <div class="ratio" aria-label="Proporción de uso de color">
+    <div style="flex:5;background:#EEF1FB;color:#1F2357">Nube 50%</div>
+    <div style="flex:3;background:#1F2357;color:#EEF1FB">Noche 30%</div>
+    <div style="flex:.8;background:#FFC23D;color:#1F2357">7%</div>
+    <div style="flex:.8;background:#FF5A5F;color:#fff">7%</div>
+    <div style="flex:.6;background:#23B5A0;color:#fff">6%</div>
+  </div>
+  <p class="cap" style="margin-top:12px">Los colores de gota son acentos, no fondos de página. Cuando un evento tiene disciplina, su etiqueta, su gota y su cartel llevan su color. Las propuestas mixtas (por ejemplo danza con música en directo) usan dos gotas.</p>
+</section>
+
+<section class="wrap" id="tipografia">
+  <div class="sec-head">
+    <p class="eyebrow">04 · Tipografía</p>
+    <h2>Titulares con carácter, lectura sin esfuerzo.</h2>
+    <p class="lede">Tres familias gratuitas de Google Fonts, coherentes con un proyecto sin ánimo de lucro: se pueden usar en web, app e imprenta sin pagar licencias.</p>
+  </div>
+  <div class="type-row"><div><h3>Bricolage Grotesque</h3><p class="cap">Titulares, eslóganes, nombres de obra. ExtraBold 800, interletra ajustada (−3%).</p></div><p class="specimen-d">Chubascos de jazz en Lavapiés</p></div>
+  <div class="type-row"><div><h3>Figtree</h3><p class="cap">Textos, botones, interfaz y programas de mano. Regular 400, SemiBold 600 y Bold 700.</p></div><p class="specimen-b">Schubert escribió «La muerte y la doncella» enfermo y con 27 años. El cuarteto Almendro la toca entera, sin pausa, en una sala de 40 butacas: vas a oír respirar a los músicos.</p></div>
+  <div class="type-row"><div><h3>DM Mono</h3><p class="cap">Datos: fecha, hora, aforo, precio, distancias. Siempre en mayúsculas pequeñas o cifras.</p></div><p class="specimen-m">SÁB 13 DIC · 19:00 · GRATIS · 12 PLAZAS · A 600 M</p></div>
+  <div class="scale" aria-label="Escala tipográfica">
+    <div><span class="mono">Display 56/60</span><span style="font:800 2.4rem/1 var(--f-display);letter-spacing:-.03em">Llueven planes</span></div>
+    <div><span class="mono">Título 32/36</span><span style="font:700 1.6rem/1.1 var(--f-display)">Este sábado, teatro</span></div>
+    <div><span class="mono">Subtítulo 20/28</span><span style="font:600 1.2rem var(--f-body)">Por qué no deberías perdértelo</span></div>
+    <div><span class="mono">Texto 16/26</span><span>Cerca, gratis y con ganas.</span></div>
+    <div><span class="mono">Dato 13/18</span><span class="mono">19:00 · 12 PLAZAS</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="voz">
+  <div class="sec-head">
+    <p class="eyebrow">05 · Tono de voz</p>
+    <h2>Hablamos como esa amiga que siempre sabe dónde hay algo bueno.</h2>
+  </div>
+  <div class="grid c3">
+    <div class="card"><h3>Cercana</h3><p>Tuteamos, frases cortas, palabras de la calle. Nada de «actividad cultural de carácter gratuito».</p></div>
+    <div class="card"><h3>Con ganas</h3><p>Contagiamos entusiasmo dando razones concretas, no a base de exclamaciones ni adjetivos vacíos.</p></div>
+    <div class="card"><h3>Respetuosa con quien crea</h3><p>Nombramos a los artistas, contamos su trabajo y nunca hablamos de «gratis» como sinónimo de «poca cosa».</p></div>
+    <div class="card"><h3>Concreta</h3><p>Qué, dónde, cuándo, cuántas plazas quedan y por qué merece la pena. Siempre en ese orden de utilidad.</p></div>
+    <div class="card"><h3>Con humor de parte del tiempo</h3><p>Usamos el lenguaje del clima con gracia y sin forzarlo: una metáfora por pieza como mucho.</p></div>
+    <div class="card"><h3>Para todo el mundo</h3><p>Lenguaje inclusivo y sencillo («quien venga», «el público»), sin tecnicismos de programador ni de crítico.</p></div>
+  </div>
+
+  <div class="grid c2" style="margin-top:20px">
+    <div class="card say"><span class="pill yes">Así sí</span>
+      <p>Hoy caen 12 planes a menos de 15 minutos de tu casa. Tres son de danza.</p>
+      <p>El cuarteto Almendro toca Schubert en una sala de 40 butacas. Vas a oír respirar a los músicos.</p>
+      <p>Quedan 6 plazas. Si no puedes ir, libérala y se la damos a otra persona.</p>
+      <p>¿Vas sola? Hay 4 personas de Nubalu que también van. Saluda.</p>
+    </div>
+    <div class="card say"><span class="pill no">Así no</span>
+      <p>¡¡¡No te pierdas este IMPRESIONANTE evento GRATIS!!!</p>
+      <p>Actividad cultural de acceso libre hasta completar aforo.</p>
+      <p>Aunque sea gratis, la calidad es bastante buena.</p>
+      <p>Error 409: la reserva no se pudo procesar.</p>
+    </div>
+  </div>
+
+  <div class="forecast">
+    <p class="eyebrow" style="color:#A6ABD3">El parte de planes · nuestro formato propio</p>
+    <p style="font:700 1.5rem/1.2 var(--f-display)">Cada mañana, la app y las redes publican la previsión del día con vocabulario del tiempo.</p>
+    <div class="row">
+      <div><span class="mono">CHUBASCOS</span><b>Varios planes de la misma disciplina</b><span>«Chubascos de jazz en el centro»</span></div>
+      <div><span class="mono">FRENTE</span><b>Un festival o ciclo que llega</b><span>«Se acerca un frente de teatro joven»</span></div>
+      <div><span class="mono">CLAROS</span><b>Quedan plazas libres</b><span>«Claros en la sala Cuarta Pared: 9 plazas»</span></div>
+      <div><span class="mono">SOL</span><b>Plan al aire libre</b><span>«Sol y danza en el parque a las 12»</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="eslogan">
+  <div class="sec-head"><p class="eyebrow">06 · Eslogan</p></div>
+  <p class="slogan-main">Llueven<br><span>planes.</span></p>
+  <p class="lede" style="margin-top:18px">El eslogan principal acompaña al logo en la web, la tienda de apps y los carteles. Es corto, se entiende sin contexto y lleva la metáfora de la nube.</p>
+  <div class="alts">
+    <div><b>La nube de la que caen planes.</b><span class="cap">Descripción de marca. Para la tienda de apps, prensa y biografía en redes.</span></div>
+    <div><b>Mira al cielo. Hoy hay planes.</b><span class="cap">Llamada a la acción en notificaciones y campañas.</span></div>
+    <div><b>Gratis no quiere decir menor.</b><span class="cap">Mensaje de valor para artistas, salas y patrocinadores.</span></div>
+    <div><b>Cerca, gratis y con ganas.</b><span class="cap">Los tres atributos, para pie de cartel o firma.</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="aplicaciones">
+  <div class="sec-head">
+    <p class="eyebrow">07 · Aplicaciones</p>
+    <h2>Así se ve Nubalu en el mundo.</h2>
+    <p class="lede">Ejemplos de referencia con contenido inventado: pantalla de la app, publicación y story de Instagram y cartel A3 con QR de reserva.</p>
+  </div>
+  <div class="apps">
+    <div class="mock">
+      <div class="phone"><div class="screen">
+        <div class="appbar"><svg viewBox="10 8 594 120" aria-label="Nubalu"><use href="#lockup"/></svg><span class="avatar" aria-hidden="true"></span></div>
+        <div class="parte"><span class="mono">EL PARTE DE HOY · LAVAPIÉS</span><b>Chubascos de música, claros por la tarde</b><span style="font-size:11.5px;color:#C9CDEB">12 planes cerca · 3 con plazas</span></div>
+        <div class="evcard">
+          <div class="evimg"><span class="tag">MÚSICA</span></div>
+          <div class="evbody">
+            <b>Cuarteto Almendro: «La muerte y la doncella»</b>
+            <span class="mono">SÁB 13 DIC · 19:00 · CC LAVAPIÉS · A 600 M</span>
+            <span class="why">Schubert entero en una sala de 40 butacas.</span>
+            <div class="evfoot"><span class="free">GRATIS · 12 PLAZAS</span><span class="btn">Reservar plaza</span></div>
+          </div>
+        </div>
+        <div class="tabbar"><span>Parte</span><span>Explorar</span><span>Veladas</span><span>Perfil</span></div>
+      </div></div>
+      <p class="cap">App: tarjeta de evento con el parte del día</p>
+    </div>
+    <div class="mock">
+      <div class="post">
+        <div class="top"><span>EL PARTE · SÁBADO</span><span>MADRID</span></div>
+        <h4>Este sábado llueve <span>jazz.</span></h4>
+        <div class="bottom"><span>5 conciertos gratis en el centro<br>Reserva en nubalu.es</span><svg viewBox="8 10 88 90" style="height:34px"><use href="#cloud" x="8" y="10" width="88" height="90"/></svg></div>
+      </div>
+      <p class="cap">Publicación 1:1 en Instagram</p>
+    </div>
+    <div class="mock">
+      <div class="story-m">
+        <span class="mono">VOY A ESTE PLAN</span>
+        <h4>Ensayo abierto de danza contemporánea</h4>
+        <div class="sticker"><b>Cía. Marea Baja · «Orilla»</b><span>Vie 12 dic · 20:30 · Nave 7</span><span style="font-weight:700;color:#FF5A5F">Gratis · ¿te vienes?</span></div>
+        <svg viewBox="10 8 594 120" aria-label="Nubalu"><use href="#lockup" style="--d1:#fff;--d2:#fff;--d3:#fff"/></svg>
+      </div>
+      <p class="cap">Story generada al reservar, para compartir</p>
+    </div>
+    <div class="mock">
+      <div class="poster">
+        <div class="band"><svg viewBox="10 8 594 120" aria-label="Nubalu"><use href="#lockup"/></svg><span class="disc">DANZA</span></div>
+        <div class="drops" aria-hidden="true"><i style="background:#23B5A0"></i><i style="background:#23B5A0;opacity:.5"></i><i style="background:#23B5A0;opacity:.25"></i></div>
+        <h4>Orilla</h4>
+        <p style="font-size:12px">Cinco bailarinas, una cuerda y el ruido del mar grabado en Cádiz. 45 minutos que no se parecen a nada que hayas visto este año.</p>
+        <div class="info"><b>Cía. Marea Baja</b><span class="mono" style="font-size:10px">VIE 12 DIC · 20:30 · NAVE 7, CALLE DEL PEZ 7</span><span class="mono" style="font-size:10px">GRATIS · 60 PLAZAS</span></div>
+        <div class="foot"><p><b>Reserva tu plaza</b><br>y lee el programa de mano en la app.<br><span style="font-weight:700">Llueven planes.</span></p><div class="qr" role="img" aria-label="Código QR de ejemplo"></div></div>
+      </div>
+      <p class="cap">Cartel A3 con QR de reserva</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="archivos">
+  <div class="sec-head">
+    <p class="eyebrow">08 · Archivos</p>
+    <h2>Logos listos para usar</h2>
+    <p class="lede">Están en la carpeta del proyecto, en <span class="mono">nubalu-marca/</span>. Puedes copiar aquí el código de cada SVG.</p>
+  </div>
+  <div class="files" id="files"></div>
+</section>
+</main>
+
+<footer class="wrap">Nubalu · libro de estilo v1 · 30 de noviembre de 2026. Los nombres de artistas, salas y obras de los ejemplos son inventados.</footer>
+
+<script>
+(function(){
+  // lluvia del hero
+  var rain=document.getElementById('rain'), cols=['#FFC23D','#FF5A5F','#23B5A0'];
+  for(var i=0;i<18;i++){var d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%3];
+    d.style.animationDuration=(5+Math.random()*6)+'s';d.style.animationDelay=(-Math.random()*10)+'s';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.style.top=(Math.random()*90)+'%';}rain.appendChild(d);}
+
+  var N='#1F2357',NB='#EEF1FB',L='#FFC23D',C='#FF5A5F',B='#23B5A0';
+  var WM='M7,100 V70 A30,30 0 0 1 67,70 V100 M95,40 V70 A30,30 0 0 0 155,70 V40 M183,10 V100 M331,40 V100 M359,10 V100 M387,40 V70 A30,30 0 0 0 447,70 V40';
+  function wm(c){return '<g fill="none" stroke="'+c+'" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="'+WM+'"/><circle cx="213" cy="70" r="30"/><circle cx="301" cy="70" r="30"/></g>';}
+  function cl(c,a,b,d){a=a||L;b=b||C;d=d||B;return '<g fill="'+c+'"><circle cx="30" cy="54" r="14"/><circle cx="51" cy="42" r="22"/><circle cx="73" cy="51" r="17"/><rect x="30" y="46" width="43" height="22"/></g><circle cx="31" cy="81" r="5" fill="'+a+'"/><circle cx="50" cy="91" r="5" fill="'+b+'"/><circle cx="70" cy="84" r="5" fill="'+d+'"/>';}
+  function sv(vb,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" role="img" aria-label="Nubalu"><title>Nubalu</title>'+body+'</svg>';}
+  function lk(c,w,a,b,d){return '<g transform="translate(0,-4) scale(1.25)">'+cl(c,a,b,d)+'</g><g transform="translate(140,6)">'+wm(w)+'</g>';}
+  var files=[
+    ['nubalu-logo-principal.svg','Logo principal',sv('10 8 594 120',lk(N,N))],
+    ['nubalu-logo-negativo.svg','Negativo con fondo noche',sv('10 8 594 120','<rect x="10" y="8" width="594" height="120" fill="'+N+'"/>'+lk(NB,NB))],
+    ['nubalu-logo-monocromo.svg','Monocromo azul noche',sv('10 8 594 120',lk(N,N,N,N,N))],
+    ['nubalu-logo-monocromo-blanco.svg','Monocromo blanco',sv('10 8 594 120',lk('#FFFFFF','#FFFFFF','#FFFFFF','#FFFFFF','#FFFFFF'))],
+    ['nubalu-logotipo-solo.svg','Solo el nombre',sv('-1 2 456 106',wm(N))],
+    ['nubalu-simbolo.svg','Símbolo (nube)',sv('8 10 88 90',cl(N))],
+    ['nubalu-icono-app.svg','Icono de app',sv('0 0 512 512','<rect width="512" height="512" rx="112" fill="'+N+'"/><g transform="translate(16.8,-6.2) scale(4.6)">'+cl(NB)+'</g>')],
+    ['nubalu-icono-app-1024.png','Icono de app en PNG 1024 px',null],
+    ['nubalu-icono-app-180.png','Icono de app en PNG 180 px',null]
+  ];
+  var box=document.getElementById('files');
+  files.forEach(function(f,i){
+    var row=document.createElement('div');row.className='file';
+    var t=document.createElement('div');t.innerHTML='<b>'+f[1]+'</b><br><span class="mono">'+f[0]+'</span>';t.style.minWidth='0';row.appendChild(t);
+    if(f[2]){var btn=document.createElement('button');btn.id='copy-'+i;btn.type='button';btn.textContent='Copiar SVG';
+      btn.addEventListener('click',function(){var done=function(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar SVG';},1600);};
+        try{navigator.clipboard.writeText(f[2]).then(done,function(){btn.textContent='No se pudo copiar';});}catch(e){btn.textContent='No se pudo copiar';}});
+      row.appendChild(btn);}
+    box.appendChild(row);
+  });
+})();
+</script>

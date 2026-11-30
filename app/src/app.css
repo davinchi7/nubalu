@@ -1,0 +1,149 @@
+/* Nubalu · tokens del libro de estilo (marca/nubalu-libro-de-estilo.html) */
+:root {
+	--noche: #1f2357;
+	--nube: #eef1fb;
+	--luz: #ffc23d; /* música */
+	--chispa: #ff5a5f; /* teatro · botón de acción */
+	--brisa: #23b5a0; /* danza · confirmaciones */
+
+	--bg: #f6f7fc;
+	--surface: #ffffff;
+	--fg: #1f2357;
+	--muted: #5a5f86;
+	--line: #dcdff0;
+	--logo: #1f2357;
+
+	--f-display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+	--f-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--f-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+	--radio: 18px;
+	--sombra: 0 1px 2px rgb(31 35 87 / 0.06), 0 8px 24px rgb(31 35 87 / 0.08);
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #12152f;
+		--surface: #1a1e44;
+		--fg: #eef1fb;
+		--muted: #a6abd3;
+		--line: #2d3266;
+		--logo: #eef1fb;
+		--sombra: none;
+		color-scheme: dark;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--f-body);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--f-display);
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	margin: 0 0 0.5rem;
+}
+
+h1 {
+	font-size: clamp(1.8rem, 6vw, 2.6rem);
+	font-weight: 800;
+}
+
+a {
+	color: inherit;
+}
+
+img,
+video {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.contenedor {
+	width: min(100% - 32px, 720px);
+	margin-inline: auto;
+}
+
+.boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 48px;
+	padding: 0 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--chispa);
+	color: #fff;
+	font: 700 1rem var(--f-body);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.boton.secundario {
+	background: transparent;
+	color: var(--fg);
+	box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.etiqueta {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font: 500 0.8rem var(--f-mono);
+	color: var(--noche);
+}
+.etiqueta.musica {
+	background: var(--luz);
+}
+.etiqueta.teatro {
+	background: var(--chispa);
+	color: #fff;
+}
+.etiqueta.danza {
+	background: var(--brisa);
+}
+.etiqueta.otra {
+	background: var(--nube);
+}
+
+.tarjeta {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radio);
+	box-shadow: var(--sombra);
+	padding: 1rem;
+}
+
+.apagado {
+	color: var(--muted);
+}
+
+.solo-lectores {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}

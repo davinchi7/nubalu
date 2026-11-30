@@ -1,0 +1,76 @@
+# Capa de Nubalu sobre el Docker Compose oficial de Supabase autoalojado.
+# instalar.sh la copia a infra/supabase/ y la añade a COMPOSE_FILE en su .env,
+# así que las rutas son relativas a infra/supabase/.
+#
+# Resultado: solo Caddy escucha hacia fuera (80/443). La API de Supabase y la
+# base de datos quedan dentro de la red de Docker o en 127.0.0.1.
+
+services:
+  # La pasarela de la API ya no se publica: entra por Caddy.
+  api-gw:
+    ports: !reset []
+
+  # El pooler de Postgres solo en local (para copias, migraciones y túnel SSH).
+  supavisor:
+    ports: !override
+      - 127.0.0.1:${POSTGRES_PORT}:5432
+      - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543
+
+  app:
+    container_name: nubalu-app
+    build:
+      context: ../../app
+    restart: unless-stopped
+    depends_on:
+      api-gw:
+        condition: service_healthy
+    environment:
+      ORIGIN: https://${NUBALU_DOMINIO}
+      PUBLIC_SUPABASE_URL: ${SUPABASE_PUBLIC_URL}
+      PUBLIC_SUPABASE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-${ANON_KEY}}
+      PUBLIC_MEDIOS_URL: ${NUBALU_MEDIOS_URL:-}
+      PUBLIC_VIDEO_MAX_SEGUNDOS: ${NUBALU_VIDEO_MAX_SEGUNDOS:-60}
+      PUBLIC_IMAGEN_MAX_LADO: ${NUBALU_IMAGEN_MAX_LADO:-1600}
+      SUBIDA_MAX_MB: ${NUBALU_SUBIDA_MAX_MB:-25}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+
+  caddy:
+    container_name: nubalu-caddy
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      app:
+        condition: service_started
+      api-gw:
+        condition: service_healthy
+      studio:
+        condition: service_healthy
+    environment:
+      NUBALU_DOMINIO: ${NUBALU_DOMINIO}
+      PROXY_DOMAIN: ${PROXY_DOMAIN}
+      ACME_EMAIL: ${NUBALU_ACME_EMAIL}
+      PROXY_AUTH_USERNAME: ${DASHBOARD_USERNAME}
+      PROXY_AUTH_PASSWORD: ${DASHBOARD_PASSWORD}
+    # Genera el usuario y contraseña del panel (Studio) al arrancar.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        PROXY_AUTH_HASH=$$(caddy hash-password --plaintext "$$PROXY_AUTH_PASSWORD") && \
+        printf '%s %s\n' "$$PROXY_AUTH_USERNAME" "$$PROXY_AUTH_HASH" > /config/dashboard-auth && \
+        PROXY_AUTH_PASSWORD="$$PROXY_AUTH_HASH" exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    volumes:
+      - ./Caddyfile.nubalu:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

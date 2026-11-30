@@ -1,0 +1,6 @@
+# Supabase autoalojado (lo crea infra/instalar.sh; contiene secretos)
+/infra/supabase/
+/infra/copias/
+
+.DS_Store
+.env
