@@ -3,6 +3,7 @@
 	import { formatearFecha, formatearPrecio } from '#lib/formato.ts';
 	import { markdownBasico } from '#lib/markdown.ts';
 	import { NOMBRE_DISCIPLINA } from '#lib/tipos.ts';
+	import { page } from '$app/state';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -36,6 +37,9 @@
 		{/if}
 	</dl>
 
+	{#if page.url.searchParams.has('publicado') && !form}
+		<p class="aviso" role="status">¡Publicado! Ya lo puede ver todo el mundo. Compártelo para que llegue a más gente.</p>
+	{/if}
 	{#if form?.mensaje}<p class="aviso" role="status">{form.mensaje}</p>{/if}
 
 	{#if evento.requiere_reserva}

@@ -24,7 +24,7 @@
 <nav class="pestanas" aria-label="Secciones">
 	<a href="/" aria-current={activo('/') ? 'page' : undefined}>Planes</a>
 	<a href="/espacios" aria-current={activo('/espacios') ? 'page' : undefined}>Espacios</a>
-	<a href="/subir" aria-current={activo('/subir') ? 'page' : undefined}>Subir</a>
+	<a href="/publicar" aria-current={activo('/publicar') ? 'page' : undefined}>Publicar</a>
 	<a href="/entrar" aria-current={activo('/entrar') ? 'page' : undefined}>{data.usuario ? 'Mi cuenta' : 'Entrar'}</a>
 </nav>
 
