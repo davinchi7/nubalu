@@ -40,6 +40,8 @@ Fotos y vídeos cortos ──(URL firmada)──► Cloudflare R2 ──► medi
 | `seguimientos` | Fans de artistas, obras y espacios. Privado; el número de fans es público. |
 | `reservas` | Reserva con control de aforo y lista de espera; `codigo` va en el QR. |
 | `medios` | Fotos, vídeos cortos (R2) y enlaces a vídeos largos, con moderación. |
+| `solicitudes_contacto` | Mensajes de «Contáctame en Nubalu»: los lee quien gestiona la ficha, sin revelar su contacto. |
+| `sugerencias` | Qué necesita o qué mejoraría la gente; se envían desde cualquier pantalla, con o sin cuenta, y se leen en el panel. |
 
 Funciones: `reservar()` y `cancelar_reserva()` (atómicas, con lista de espera),
 `plazas_libres()`, `num_fans_artista()`.
@@ -55,7 +57,7 @@ Reglas de negocio ya en la base de datos:
 ## Próximos pasos sugeridos
 
 1. ~~Publicar eventos desde la app~~ (hecho: `/publicar`, con programa de mano guiado, alta de espacios y aviso de duplicados).
-2. Fichas de artista editables y "Contáctame en Nubalu" con QR.
+2. ~~Fichas de artista editables y "Contáctame en Nubalu" con QR~~ (hecho: `/artista/nueva`, `/mis-fichas`, tarjeta QR, fans). Sugerencias siempre a mano en `/sugerencias`.
 3. Seguir a artistas/obras y avisos (push web).
 4. Mapa con MapLibre + OpenStreetMap.
 5. Convocatorias abiertas (veladas), quedadas, votos del público y puntos.

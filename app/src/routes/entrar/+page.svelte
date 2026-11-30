@@ -14,6 +14,8 @@
 	<p>Has entrado como <strong>{data.usuario.email}</strong>.</p>
 	<p class="acciones">
 		<a class="boton" href="/publicar">Publicar un plan</a>
+		<a class="boton secundario" href="/mis-fichas">Mis fichas de artista</a>
+		<a class="boton secundario" href="/artista/nueva">Crear ficha de artista</a>
 		<a class="boton secundario" href="/subir">Subir fotos o vídeos</a>
 	</p>
 	<form method="POST" action="?/salir"><button class="boton secundario">Salir</button></form>

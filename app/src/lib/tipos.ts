@@ -28,6 +28,9 @@ export interface Artista {
 	ciudad: string | null;
 	foto_url: string | null;
 	puntos: number;
+	enlaces?: Record<string, string>;
+	es_menor?: boolean;
+	gestionado_por?: string | null;
 }
 
 export interface Obra {
