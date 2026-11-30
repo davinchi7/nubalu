@@ -12,6 +12,10 @@
 {#if data.usuario}
 	<h1>Mi cuenta</h1>
 	<p>Has entrado como <strong>{data.usuario.email}</strong>.</p>
+	<p class="acciones">
+		<a class="boton" href="/publicar">Publicar un plan</a>
+		<a class="boton secundario" href="/subir">Subir fotos o vídeos</a>
+	</p>
 	<form method="POST" action="?/salir"><button class="boton secundario">Salir</button></form>
 {:else if form?.enviado}
 	<h1>Mira tu correo</h1>
@@ -29,6 +33,11 @@
 {/if}
 
 <style>
+	.acciones {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
 	.formulario {
 		display: grid;
 		gap: 0.6rem;

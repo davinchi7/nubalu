@@ -54,7 +54,7 @@ Reglas de negocio ya en la base de datos:
 
 ## Próximos pasos sugeridos
 
-1. Publicar eventos desde la app (formulario guiado con programa de mano).
+1. ~~Publicar eventos desde la app~~ (hecho: `/publicar`, con programa de mano guiado, alta de espacios y aviso de duplicados).
 2. Fichas de artista editables y "Contáctame en Nubalu" con QR.
 3. Seguir a artistas/obras y avisos (push web).
 4. Mapa con MapLibre + OpenStreetMap.
